@@ -13,7 +13,7 @@ RUN --mount=type=cache,target=/root/.m2 \
     mvn clean package -DskipTests -B
 
 # ─── Stage 2: Runtime ─────────────────────────────────────────────────────────
-FROM eclipse-temurin:17-jre-alpine AS runtime
+FROM maven:3.9-eclipse-temurin:17-jre-alpine AS runtime
 
 # Non-root user for security
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup
