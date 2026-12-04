@@ -47,7 +47,7 @@ public class AuthService {
          organizationId, organizationId.length());
         
         Organization org = organizationRepository.findByRegistrationNumber(request.organizationId())
-                .orElseThrow(() -> new ResourceNotFoundException("Organization not found: " + request.organizationId()));
+                .orElseThrow(() -> new ResourceNotFoundException("Organization not found: " + organizationId()));
 
         if (!org.isActive()) {
             throw new BadRequestException("Organization is not active");
