@@ -42,7 +42,7 @@ public class AuthService {
             throw new BadRequestException("Email already registered: " + request.getEmail());
         }
 
-         String organizationId = request.getOrganizationId().trim();
+         String organizationId = request.organizationId().trim();
          log.info("Looking up organization registrationNumber=[{}], length={}",
          organizationId, organizationId.length());
         
