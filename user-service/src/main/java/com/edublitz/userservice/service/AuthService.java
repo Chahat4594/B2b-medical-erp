@@ -42,12 +42,12 @@ public class AuthService {
             throw new BadRequestException("Email already registered: " + request.getEmail());
         }
 
-         String organizationId = request.organizationId().trim();
+         String organizationId = request.getOrganizationId().trim();
          log.info("Looking up organization registrationNumber=[{}], length={}",
          organizationId, organizationId.length());
         
-        Organization org = organizationRepository.findByRegistrationNumber(request.organizationId())
-                .orElseThrow(() -> new ResourceNotFoundException("Organization not found: " + organizationId()));
+        Organization org = organizationRepository.findByRegistrationNumber(request.getOrganizationId())
+                .orElseThrow(() -> new ResourceNotFoundException("Organization not found: " + getOrganizationId()));
 
         if (!org.isActive()) {
             throw new BadRequestException("Organization is not active");
