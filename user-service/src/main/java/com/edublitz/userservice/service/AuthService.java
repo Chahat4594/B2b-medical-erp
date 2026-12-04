@@ -42,6 +42,8 @@ public class AuthService {
             throw new BadRequestException("Email already registered: " + request.getEmail());
         }
 
+        log.info("Registration lookup - organizationId: [{}]", request.getOrganizationId());
+        
         Organization org = organizationRepository.findByRegistrationNumber(request.getOrganizationId())
                 .orElseThrow(() -> new ResourceNotFoundException("Organization not found: " + request.getOrganizationId()));
 
